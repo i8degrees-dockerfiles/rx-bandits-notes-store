@@ -28,10 +28,13 @@ services:
     volumes:
       - /etc/localtime:/etc/localtime:ro
       - /etc/ssl/certs:/etc/ssl/certs:ro
-      - ./mounts/logs:/etc/nginx/logs:rw
+      #- ./mounts/logs:/etc/nginx/logs:rw
+      # fail2ban setup requires us to bind-mount our host logs into the
+      # container
+      - /var/log/nginx/rx-bandits-notes:/etc/nginx/logs:rw
       - ./htpasswd:/etc/nginx/htpasswd:ro
       - rx-bandits-notes-store:/data
-      # Optional bind moounts
+      # bind mounts for custom configuration -- used by fail2ban
       - ./mounts/config/http.conf:/etc/nginx/conf.d/http.conf:ro
       - ./mounts/config/location.conf:/etc/nginx/conf.d/location.conf:ro
       - ./mounts/config/server.conf:/etc/nginx/conf.d/server.conf:ro
