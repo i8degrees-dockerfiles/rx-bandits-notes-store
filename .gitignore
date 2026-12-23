@@ -1,0 +1,20 @@
+# .gitignore:jeff
+#
+#
+
+# temporary project files
+*.bck
+*.bak
+build/
+tmp/
+
+# bind mounts
+mounts/
+
+# app environment
+.env
+.env.secrets
+.env.local
+!.env.dev
+!.env.dist
+*htpasswd*

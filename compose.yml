@@ -1,0 +1,40 @@
+# compose.yml:jeff
+#
+# Docker compose container for webdav-nginx
+#
+---
+
+networks:
+  nginx-proxy:
+    attachable: true
+    driver: overlay
+    external: true
+
+volumes:
+  rx-bandits-notes-store:
+    external: true
+
+services:
+
+  rx-bandits-notes:
+    restart: unless-stopped
+    image: dgraziotin/nginx-webdav-nononsense
+    container_name: rx-bandits-notes-1
+    #user: 1000
+    ports:
+      - 127.0.0.1:8089:80/tcp
+    networks:
+      - nginx-proxy
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - /etc/ssl/certs:/etc/ssl/certs:ro
+      - ./mounts/logs:/etc/nginx/logs:rw
+      - ./htpasswd:/etc/nginx/htpasswd:ro
+      - rx-bandits-notes-store:/data
+      # Optional bind moounts
+      - ./mounts/config/http.conf:/etc/nginx/conf.d/http.conf:ro
+      - ./mounts/config/location.conf:/etc/nginx/conf.d/location.conf:ro
+      - ./mounts/config/server.conf:/etc/nginx/conf.d/server.conf:ro
+    env_file:
+      - ".env"
+
