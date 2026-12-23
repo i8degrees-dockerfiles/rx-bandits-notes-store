@@ -174,9 +174,26 @@ chmod +x bootstrap-obsidian.sh
 ### fail2ban
 
 ```shell
-sudo fail2ban-client status nginx-http-auth
-sudo fail2ban-client status nginx-botsearch
-sudo fail2ban-client status nginx-limit-req
+# status of all active jails
+sudo fail2ban-client status
+# status of one jail
 sudo fail2ban-client status nginx-webdav-auth
+# lift the IP ban on all jails
+sudo fail2ban-client unbanip x.x.x.x
+# ban an IP on all jails
+sudo fail2ban-client banip x.x.x.x
+# ban an IP on one jail
+sudo fail2ban-client set nginx-webdav-auth banip x.x.x.x
+# unban an IP on one jail
+sudo fail2ban-client set nginx-webdav-auth unbanip x.x.x.x
+# Prevent future bans: Add the IP/CIDR to ignoreip
+# in a drop-in file under /etc/fail2ban/jail.d/
+# (e.g., ignoreip = 127.0.0.1/8 203.0.113.10) and run
+sudo fail2ban-client reload
+```
+
+```shell
+sudo nft list ruleset
+sudo iptables -L DOCKER-USER
 ```
 
