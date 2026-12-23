@@ -171,3 +171,12 @@ chmod +x bootstrap-obsidian.sh
 .\Bootstrap-Obsidian.ps1 -ZipUrl "https://rx-bandits-notes.479831.xyz" -VaultDir "$HOME\Documents\TeamVault" -Username "jeff"
 ```
 
+### fail2ban
+
+```shell
+sudo fail2ban-client status nginx-http-auth
+sudo fail2ban-client status nginx-botsearch
+sudo fail2ban-client status nginx-limit-req
+sudo fail2ban-client status nginx-webdav-auth
+```
+
